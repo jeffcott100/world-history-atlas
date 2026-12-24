@@ -1,0 +1,25 @@
+// Round 3: badge emblems (one per unit) and guide character
+const BADGE_ICONS={
+f:`<path d="M30 70 L50 34 L70 70Z" fill="#fff"/><path d="M50 34 L70 70 H56Z" fill="#f3e6d3"/><path d="M38 56H62M34 63H66" stroke="#a78b6d" stroke-width="2"/><circle cx="68" cy="34" r="6" fill="#f0b43c"/>`,
+u1:`<path d="M30 46 Q50 34 70 46 L64 46 L64 52 H36 V46Z" fill="#fff"/><path d="M34 60 Q50 50 66 60 L61 60 V66 H39 V60Z" fill="#fff"/><rect x="40" y="52" width="20" height="8" fill="#f3e6d3"/><rect x="42" y="66" width="16" height="8" fill="#f3e6d3"/><rect x="47" y="68" width="6" height="6" fill="#d9776a"/><path d="M50 30V38" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+u2:`<path d="M50 28 V66" stroke="#fff" stroke-width="3"/><path d="M52 30 Q70 46 52 62Z" fill="#fff"/><path d="M48 36 Q36 50 48 62Z" fill="#f3e6d3"/><path d="M32 66 H68 L62 74 H38Z" fill="#fff"/><path d="M26 78 q6 -4 12 0 t12 0 t12 0 t12 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+u3:`<path d="M30 66 L28 40 L40 52 L50 34 L60 52 L72 40 L70 66Z" fill="#f0b43c" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="30" y="66" width="40" height="7" rx="2" fill="#fff"/><circle cx="50" cy="56" r="4" fill="#fff"/><circle cx="28" cy="40" r="3" fill="#fff"/><circle cx="72" cy="40" r="3" fill="#fff"/><circle cx="50" cy="34" r="3" fill="#fff"/>`,
+u4:`<circle cx="50" cy="52" r="22" fill="none" stroke="#fff" stroke-width="3"/><path d="M50 30 L55 52 L50 74 L45 52Z" fill="#fff"/><path d="M50 30 L55 52 H45Z" fill="#e0605a"/><path d="M28 52 L50 48 L72 52 L50 56Z" fill="#f3e6d3"/><circle cx="50" cy="52" r="3" fill="#4f8fb5"/>`,
+u5:`<path d="M42 44 H58 L54 58 H46Z" fill="#fff"/><rect x="47" y="58" width="6" height="18" rx="2" fill="#fff"/><path d="M50 22 C60 32 58 38 50 42 C42 38 40 32 50 22Z" fill="#f0b43c"/><path d="M50 30 C54 35 53 38 50 40 C47 38 46 35 50 30Z" fill="#e0605a"/>`,
+u6:`<rect x="58" y="28" width="8" height="24" fill="#fff"/><path d="M28 74 V54 L40 46 V54 L52 46 V54 L66 46 V74Z" fill="#fff"/><circle cx="66" cy="22" r="4" fill="#f3e6d3"/><circle cx="72" cy="16" r="3" fill="#f3e6d3" opacity=".8"/><g transform="translate(42 63)"><circle r="6" fill="none" stroke="#8a6fb3" stroke-width="3"/><path d="M0-9V9M-9 0H9M-6-6L6 6M-6 6L6-6" stroke="#8a6fb3" stroke-width="2.5"/><circle r="2.5" fill="#fff"/></g>`,
+u7:`<path d="M30 56 Q50 26 70 56Z" fill="#fff"/><path d="M24 58 Q50 50 76 58 Q50 64 24 58Z" fill="#f3e6d3"/><path d="M36 72 C40 66 46 66 50 70 C54 66 60 66 64 72" stroke="#e0605a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="73" r="3.5" fill="#e0605a"/>`,
+u8:`<circle cx="50" cy="44" r="14" fill="#fff"/><path d="M40 38 q6 2 8 -4 q4 4 10 2 M42 50 q6 -2 10 2" stroke="#3f9a8f" stroke-width="2.5" fill="none"/><rect x="24" y="64" width="16" height="9" rx="4.5" fill="none" stroke="#fff" stroke-width="3.5"/><rect x="60" y="64" width="16" height="9" rx="4.5" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M44 66 l3 3 M56 66 l-3 3 M48 74 l2 -3 l2 3" stroke="#f0b43c" stroke-width="2.5" stroke-linecap="round"/>`
+};
+const BADGE_NAMES={f:'Cradle of Civilization',u1:'Song Scholar',u2:'Silk & Sea Trader',u3:'Empire Builder',u4:'Ocean Navigator',u5:'Spark of Revolution',u6:'Industrial Pioneer',u7:'Global Conflict Historian',u8:'Independence & Globe'};
+function badgeSVG(u,locked,cls){return `<svg class="${cls||'bsvg'}" viewBox="0 0 100 100" role="img" aria-label="${BADGE_NAMES[u.id]} badge${locked?' (locked)':''}">
+<circle cx="50" cy="50" r="47" fill="${locked?'#d8d3cb':'#f0b43c'}"/><circle cx="50" cy="50" r="42" fill="${locked?'#bdb7ae':u.color}" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+<g ${locked?'filter="url(#bgrey)" opacity=".55"':''}>${BADGE_ICONS[u.id]}</g>
+${locked?'<g transform="translate(64 64)"><circle r="13" fill="#fff" stroke="#bdb7ae" stroke-width="2"/><rect x="-6" y="-2" width="12" height="9" rx="2" fill="#7a7484"/><path d="M-3.5 -2 V-5 a3.5 3.5 0 0 1 7 0 V-2" stroke="#7a7484" stroke-width="2" fill="none"/></g>':''}
+</svg>`}
+const GUIDE_SVG=`<svg viewBox="0 0 48 64" width="40" height="54" aria-hidden="true">
+<ellipse cx="24" cy="61" rx="12" ry="3" fill="rgba(0,0,0,.18)"/>
+<g class="g-legs"><rect class="g-l1" x="16" y="46" width="6" height="13" rx="3" fill="#6b5640"/><rect class="g-l2" x="26" y="46" width="6" height="13" rx="3" fill="#6b5640"/></g>
+<rect x="12" y="30" width="24" height="20" rx="8" fill="#7aa35a"/><path d="M14 34 L34 44" stroke="#a78b6d" stroke-width="3"/><rect x="31" y="32" width="8" height="12" rx="3" fill="#e0a03a"/>
+<circle cx="24" cy="22" r="11" fill="#f6d2b4"/><circle cx="20" cy="22" r="1.7" fill="#2d2a32"/><circle cx="28" cy="22" r="1.7" fill="#2d2a32"/><path d="M20.5 26.5 Q24 29.5 27.5 26.5" stroke="#2d2a32" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="17.5" cy="25.5" r="2" fill="#f08a7e" opacity=".6"/><circle cx="30.5" cy="25.5" r="2" fill="#f08a7e" opacity=".6"/>
+<ellipse cx="24" cy="14" rx="17" ry="4" fill="#c9a26b"/><path d="M14 14 Q14 3 24 3 Q34 3 34 14Z" fill="#e2bf86"/><rect x="14" y="10" width="20" height="3" fill="#f08a7e"/>
+</svg>`;

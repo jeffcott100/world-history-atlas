@@ -1,6 +1,6 @@
 const K='wha-progress-v1';
 let P;try{P=JSON.parse(localStorage.getItem(K))||{}}catch(e){P={}}
-P.seen=P.seen||{};P.best=P.best||{};P.known=P.known||{};P.unit=P.unit||0;
+P.seen=P.seen||{};P.best=P.best||{};P.known=P.known||{};P.unit=P.unit||0;P.badges=P.badges||{};
 const save=()=>localStorage.setItem(K,JSON.stringify(P));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -15,8 +15,8 @@ tl.oninput=()=>setUnit(+tl.value);
 function setUnit(i,keep){cur=i;P.unit=i;save();tl.value=i;const u=UNITS[i];
  $('#tlName').textContent=u.name;$('#tlSpan').textContent=u.span;$('#unitIntro').textContent=u.intro;
  document.querySelectorAll('#tlTicks span').forEach((s,j)=>s.classList.toggle('on',j==i));
- layer.clearLayers();markers=u.e.map((e,j)=>L.circleMarker([e[2],e[3]],{radius:9,color:'#fff',weight:2,fillColor:u.color,fillOpacity:.95}).bindTooltip(e[0]).on('click',()=>show(j)).addTo(layer));
- if(!keep)map.flyTo(u.center,u.zoom,{duration:.6});$('#detail').hidden=true;renderSum();renderEvents();renderStudy();}
+ layer.clearLayers();markers=u.e.map((e,j)=>L.circleMarker([e[2],e[3]],{radius:9,color:'#fff',weight:2,fillColor:u.color,fillOpacity:.95}).bindTooltip(e[0]).on('click',()=>guideTo(j)).addTo(layer));
+ if(!keep){map.flyTo(u.center,u.zoom,{duration:.6});placeGuide(u.center)}$('#detail').hidden=true;renderSum();renderEvents();renderStudy();}
 function renderEvents(sel){const u=UNITS[cur];
  $('#events').innerHTML=u.e.map((e,j)=>`<li data-j="${j}" class="${sel===j?'on':''}"><span class="dot" style="background:${u.color}"></span><span><b>${esc(e[0])}</b><small>${esc(e[1])}</small></span>${P.seen[u.id+j]?'<span class="seen">✓</span>':''}</li>`).join('');}
 $('#events').onclick=e=>{const li=e.target.closest('li');if(li)show(+li.dataset.j,true)};
@@ -34,13 +34,13 @@ function show(j,fly){const u=UNITS[cur],e=u.e[j],x=EX[u.id+j]||{};P.seen[u.id+j]
  d.querySelectorAll('.cy').forEach(box=>{const q=x.c[+box.dataset.k];box.querySelectorAll('.cyc').forEach(b=>b.onclick=()=>{const m=+b.dataset.m,ok=m==q[2];
   box.querySelectorAll('.cyc').forEach((y,n)=>{y.disabled=true;if(n==q[2])y.classList.add('ok')});if(!ok)b.classList.add('bad');
   box.querySelector('.cyf').innerHTML=`<b class="${ok?'g':'r'}">${ok?'✓ Correct.':'✗ Not quite.'}</b> ${esc(q[3])}`})});
- if(fly)map.flyTo([e[2],e[3]],Math.max(map.getZoom(),4),{duration:.5});markers[j].openTooltip();renderEvents(j);
+ if(fly){map.flyTo([e[2],e[3]],Math.max(map.getZoom(),4),{duration:.5});placeGuide([e[2],e[3]])}markers[j].openTooltip();renderEvents(j);
  $('.panel').scrollTop=0;if(innerWidth<=800&&fly)d.scrollIntoView({behavior:'smooth',block:'start'});renderProg();}
 function ref(r){let id,k;if(r.includes(':'))[id,k]=r.split(':');else{id=r.replace(/\d+$/,'');k=r.slice(id.length)}const i=UNITS.findIndex(u=>u.id==id);return i<0||!UNITS[i].e[+k]?null:{i,j:+k}}
 function renderSum(){const u=UNITS[cur],s=SUM[u.id];$('#sum').innerHTML=s?`<details class="sumcard"><summary>📋 Unit review</summary><p>${esc(s.big)}</p><b>Know for the exam</b><ul>${s.know.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><div class="muted">Themes: ${esc(s.themes)}</div></details>`:''}
 // tabs
-function tab(m){$('#tabMap').classList.toggle('on',m=='map');$('#tabStudy').classList.toggle('on',m!='map');$('#mapView').hidden=m!='map';$('#studyView').hidden=m=='map';if(m=='map')setTimeout(()=>map.invalidateSize(),50)}
-$('#tabMap').onclick=()=>tab('map');$('#tabStudy').onclick=()=>tab('study');
+function tab(m){[['map','#tabMap','#mapView'],['study','#tabStudy','#studyView'],['badges','#tabBadges','#badgeView']].forEach(([k,t,v])=>{$(t).classList.toggle('on',m==k);$(v).hidden=m!=k});if(m=='badges')renderShelf();if(m=='map')setTimeout(()=>map.invalidateSize(),50)}
+$('#tabMap').onclick=()=>tab('map');$('#tabStudy').onclick=()=>tab('study');$('#tabBadges').onclick=()=>tab('badges');
 // study
 let mode='flash',fi=0,qs=null;
 $('#mFlash').onclick=()=>{mode='flash';renderStudy()};$('#mQuiz').onclick=()=>{mode='quiz';qs=null;renderStudy()};
@@ -60,7 +60,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 function mkItems(qq){return shuf(qq).map(q=>({q:q[0],x:q[3],ch:shuf(q[1].map((c,j)=>({c,ok:j==q[2]})))}))}
 function startQuiz(sub){const u=UNITS[cur];qs={u:cur,i:0,score:0,retry:!!sub,log:[],items:sub||mkItems(u.q)}}
 function quiz(){const u=UNITS[cur],z=$('#quiz');
- if(qs.i>=qs.items.length){const s=qs.score,n=qs.items.length;if(!qs.retry&&(P.best[u.id]==null||s>P.best[u.id]))P.best[u.id]=s;save();
+ if(qs.i>=qs.items.length){const s=qs.score,n=qs.items.length;if(!qs.retry&&(P.best[u.id]==null||s>P.best[u.id]))P.best[u.id]=s;let newB=!qs.retry&&s==n&&n>0&&!P.badges[u.id];if(newB)P.badges[u.id]=Date.now();save();if(newB)setTimeout(()=>celebrate(u),300);
   const wrong=qs.log.filter(l=>!l.ok);
   z.innerHTML=`<div class="big">${s} / ${n}</div><p style="text-align:center">${qs.retry?'Retry round. ':''}${s==n?'Perfect! 🎉':s>=n*.7?'Nice work!':'Keep studying — try again!'}</p>
   <h3>Review</h3><ol class="rev">${qs.log.map(l=>`<li class="${l.ok?'rok':'rbad'}"><div class="rq"><span class="mk ${l.ok?'g':'r'}">${l.ok?'✓':'✗'}</span>${esc(l.it.q)}</div>
@@ -80,5 +80,27 @@ function quiz(){const u=UNITS[cur],z=$('#quiz');
   $('#qNext').onclick=()=>{qs.i++;quiz()}});}
 function renderProg(){$('#prog').innerHTML=UNITS.map(u=>{const seen=u.e.filter((_,j)=>P.seen[u.id+j]).length,kn=u.e.filter((_,j)=>P.known[u.id+j]).length,b=P.best[u.id];
  return `<div class="prow"><div><b>${esc(u.name.split(':')[0])}</b><span class="muted">${seen}/${u.e.length} explored · ${kn} known · quiz ${b==null?'—':b+'/'+u.q.length}</span></div><div class="bar"><i style="width:${(seen+kn+(b||0))/(u.e.length*2+u.q.length)*100}%"></i></div></div>`}).join('')}
-$('#reset').onclick=()=>{if(confirm('Reset all progress?')){P={seen:{},best:{},known:{},unit:cur};save();renderStudy();renderEvents()}};
+$('#reset').onclick=()=>{if(confirm('Reset all progress?')){P={seen:{},best:{},known:{},badges:{},unit:cur};save();renderStudy();renderEvents();renderShelf()}};
+// badges
+function renderShelf(){const got=UNITS.filter(u=>P.badges[u.id]).length;$('#bCount').textContent=got?`${got}/${UNITS.length}`:'';
+ $('#shelf').innerHTML=UNITS.map(u=>{const has=!!P.badges[u.id],lbl=u.id=='f'?'Foundations':u.name.split(':')[0];
+ return `<div class="bcard ${has?'got':'lock'}">${badgeSVG(u,!has)}<b>${esc(BADGE_NAMES[u.id])}</b><small>${has?'Earned · '+esc(lbl):'Score 10/10 on '+esc(lbl)}</small></div>`}).join('')}
+function celebrate(u){const d=$('#unlock');
+ d.innerHTML=`<div class="ubox" role="dialog" aria-modal="true" aria-label="Badge unlocked"><div class="conf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37%100)}%;--d:${(i%6)*.12}s;--c:${['#f08a7e','#f0b43c','#7aa35a','#4f8fb5','#b35a7a'][i%5]}"></i>`).join('')}</div>
+ <div class="ukick">Badge unlocked!</div>${badgeSVG(u,false,'bsvg ubig')}<h2>${esc(BADGE_NAMES[u.id])}</h2><p class="muted">Perfect 10/10 on ${esc(u.id=='f'?'Foundations':u.name.split(':')[0])}.</p>
+ <div class="row" style="justify-content:center"><button class="btn" id="uShelf">See my badges</button><button class="btn ghost" id="uClose">Keep going</button></div></div>`;
+ d.hidden=false;renderShelf();const close=()=>{d.hidden=true;d.innerHTML=''};$('#uClose').onclick=close;$('#uShelf').onclick=()=>{close();tab('badges')};d.onclick=e=>{if(e.target==d)close()};$('#uClose').focus()}
+// guide
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const LINES=["Hold on, let's learn about this part!","Ooh, this spot is important!","Follow me, explorer!","Let's dig into this one!","Here's a big moment in history!"];let li=0,gBusy=0,gTimer;
+const guide=L.marker(UNITS[cur].center,{icon:L.divIcon({className:'guide',html:`<div class="gwrap"><div class="bubble" hidden></div>${GUIDE_SVG}</div>`,iconSize:[40,54],iconAnchor:[20,52]}),interactive:false,keyboard:false,zIndexOffset:1000}).addTo(map);
+function placeGuide(ll){guide.setLatLng(ll)}
+function say(t){const b=guide.getElement()&&guide.getElement().querySelector('.bubble');if(!b)return;b.textContent=t;b.hidden=false;clearTimeout(gTimer);gTimer=setTimeout(()=>b.hidden=true,2400)}
+function guideTo(j){const u=UNITS[cur],e=u.e[j],to=L.latLng(e[2],e[3]),from=guide.getLatLng(),line=LINES[li++%LINES.length];
+ const z=Math.max(map.getZoom(),4);if(RM.matches){placeGuide(to);map.setView(to,z,{animate:false});say(line);show(j);return}
+ const tk=++gBusy,el=guide.getElement();el&&el.classList.add('walk');if(to.lng<from.lng)el&&el.classList.add('flip');else el&&el.classList.remove('flip');
+ say(line);map.flyTo(to,z,{duration:1});const t0=performance.now(),D=1000;
+ (function step(t){if(tk!=gBusy)return;let k=Math.min(1,(t-t0)/D);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;guide.setLatLng([from.lat+(to.lat-from.lat)*k,from.lng+(to.lng-from.lng)*k]);
+  if(k<1)requestAnimationFrame(step);else{el&&el.classList.remove('walk');show(j)}})(t0)}
+renderShelf();
 setUnit(cur);

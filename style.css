@@ -58,3 +58,24 @@ blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--gold);back
 .ch.ok .mk{background:var(--ok);border-color:var(--ok)}.ch.bad .mk{background:var(--bad);border-color:var(--bad)}
 .rev{padding:0;list-style:none;margin:0;display:grid;gap:8px}.rev li{border:2px solid var(--line);border-radius:14px;padding:10px;font-size:.93rem;overflow-wrap:anywhere}.rev li.rbad{border-color:var(--bad);background:#fdeceb}.rev li.rok{background:#f4fbf6}
 .rq{font-weight:800;display:flex;gap:8px;margin-bottom:4px}.rev .mk{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem}.rev .mk.g{background:var(--ok)}.rev .mk.r{background:var(--bad)}
+/* Round 3 */
+#bCount{font-size:.78rem;opacity:.85}
+.shelf{grid-column:1/-1}.shelf h2{margin:0 0 4px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.bcard{border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff}
+.bcard.got{border-color:var(--gold);background:#fff8ec}.bcard.lock{background:#f6f3ee}.bcard.lock b{color:var(--soft)}
+.bcard small{color:var(--soft);font-size:.8rem}.bsvg{width:96px;height:96px}
+.unlock{position:fixed;inset:0;background:rgba(45,42,50,.45);display:flex;align-items:center;justify-content:center;z-index:2000;padding:16px}.unlock[hidden]{display:none}
+.ubox{position:relative;background:#fff;border-radius:24px;padding:22px;text-align:center;max-width:360px;width:100%;overflow:hidden;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.ubox h2{margin:6px 0 2px}.ukick{font:700 1.1rem Fredoka;color:var(--accent)}.ubig{width:150px;height:150px;animation:spin .8s ease-out}
+.conf i{position:absolute;top:-10px;left:var(--x);width:8px;height:12px;background:var(--c);border-radius:2px;animation:fall 1.6s var(--d) ease-in forwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes spin{from{transform:rotateY(180deg) scale(.5)}}@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.guide{background:none;border:0;pointer-events:none}.gwrap{position:relative;width:40px;height:54px}.gwrap svg{display:block;transition:transform .2s}
+.guide.flip .gwrap svg{transform:scaleX(-1)}
+.guide.walk .gwrap svg{animation:bob .25s ease-in-out infinite alternate}
+.guide.walk .g-l1{animation:leg .25s infinite alternate;transform-origin:19px 46px}.guide.walk .g-l2{animation:leg .25s infinite alternate-reverse;transform-origin:29px 46px}
+@keyframes bob{to{translate:0 -3px}}@keyframes leg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.bubble{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--accent);border-radius:14px;padding:6px 10px;font:700 .82rem Nunito;color:var(--ink);width:max-content;max-width:180px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.bubble[hidden]{display:none}.bubble:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--accent);border-bottom:0}
+@media(prefers-reduced-motion:reduce){.guide.walk .gwrap svg,.guide.walk .g-l1,.guide.walk .g-l2,.ubox,.ubig,.conf i{animation:none}.conf{display:none}}
+@media(max-width:800px){.bgrid{grid-template-columns:repeat(2,1fr)}.bsvg{width:80px;height:80px}.ubig{width:130px;height:130px}nav .tab{padding:6px 12px}}

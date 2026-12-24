@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header><div class="brand">🌍 World History Atlas</div>
-<nav><button id="tabMap" class="tab on">Map</button><button id="tabStudy" class="tab">Study</button></nav></header>
+<nav><button id="tabMap" class="tab on">Map</button><button id="tabStudy" class="tab">Study</button><button id="tabBadges" class="tab">Badges <span id="bCount"></span></button></nav></header>
 <section class="timeline card"><div class="tl-head"><span id="tlName"></span><span id="tlSpan" class="muted"></span></div>
 <input type="range" id="tl" min="0" max="8" step="1" value="0" aria-label="Timeline by unit">
 <div id="tlTicks" class="ticks"></div></section>
@@ -22,6 +22,9 @@
 <div id="flash"></div><div id="quiz" hidden></div></div>
 <div class="card progress"><h3>Your progress</h3><div id="prog"></div><button id="reset" class="link">Reset progress</button></div>
 </main>
+<main id="badgeView" class="view" hidden><div class="card shelf"><h2>Your badges</h2><p class="muted">Score a perfect 10/10 on a full unit quiz (first try or a new full quiz) to earn each badge.</p><div id="shelf" class="bgrid"></div></div></main>
+<div id="unlock" class="unlock" hidden></div>
+<svg width="0" height="0" style="position:absolute"><filter id="bgrey"><feColorMatrix type="saturate" values="0"/></filter></svg>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="data.js"></script><script src="content.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="content.js"></script><script src="badges.js"></script><script src="app.js"></script>
 </body></html>
