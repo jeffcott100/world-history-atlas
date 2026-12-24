@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>World History Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="brand">🌍 World History Atlas</div>
+<nav><button id="tabMap" class="tab on">Map</button><button id="tabStudy" class="tab">Study</button></nav></header>
+<section class="timeline card"><div class="tl-head"><span id="tlName"></span><span id="tlSpan" class="muted"></span></div>
+<input type="range" id="tl" min="0" max="8" step="1" value="0" aria-label="Timeline by unit">
+<div id="tlTicks" class="ticks"></div></section>
+<main id="mapView" class="view">
+<div class="mapwrap card"><div id="map"></div></div>
+<aside class="panel card"><p id="unitIntro" class="muted"></p><div id="detail" class="detail" hidden></div><h3>Key events</h3><ol id="events" class="events"></ol></aside>
+</main>
+<main id="studyView" class="view" hidden>
+<div class="card study">
+<div class="modes"><button id="mFlash" class="pill on">Flashcards</button><button id="mQuiz" class="pill">Quiz</button><span id="best" class="muted"></span></div>
+<div id="flash"></div><div id="quiz" hidden></div></div>
+<div class="card progress"><h3>Your progress</h3><div id="prog"></div><button id="reset" class="link">Reset progress</button></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
