@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let cur=Math.min(P.unit,UNITS.length-1),markers=[],layer;
 const map=L.map('map',{worldCopyJump:true,minZoom:2}).setView([25,40],2);
-L.tileLayer('https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 layer=L.layerGroup().addTo(map);
 const tl=$('#tl');tl.max=UNITS.length-1;
 $('#tlTicks').innerHTML=UNITS.map((u,i)=>`<span data-i="${i}">${u.id=='f'?'Found.':u.id.replace('u','U').replace('U8','U8–9')}</span>`).join('');
