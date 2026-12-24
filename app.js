@@ -93,7 +93,7 @@ function celebrate(u){const d=$('#unlock');
 // guide
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const LINES=["Hold on, let's learn about this part!","Ooh, this spot is important!","Follow me, explorer!","Let's dig into this one!","Here's a big moment in history!"];let li=0,gBusy=0,gTimer;
-const guide=L.marker(UNITS[cur].center,{icon:L.divIcon({className:'guide',html:`<div class="gwrap"><div class="bubble" hidden></div>${GUIDE_SVG}</div>`,iconSize:[40,54],iconAnchor:[20,52]}),interactive:false,keyboard:false,zIndexOffset:1000}).addTo(map);
+const guide=L.marker(UNITS[cur].center,{icon:L.divIcon({className:'guide',html:`<div class="gwrap"><div class="bubble" hidden></div>${GUIDE_SVG}</div>`,iconSize:[44,88],iconAnchor:[22,86]}),interactive:false,keyboard:false,zIndexOffset:1000}).addTo(map);
 function placeGuide(ll){guide.setLatLng(ll)}
 function say(t){const b=guide.getElement()&&guide.getElement().querySelector('.bubble');if(!b)return;b.textContent=t;b.hidden=false;clearTimeout(gTimer);gTimer=setTimeout(()=>b.hidden=true,2400)}
 function guideTo(j){const u=UNITS[cur],e=u.e[j],to=L.latLng(e[2],e[3]),from=guide.getLatLng(),line=LINES[li++%LINES.length];
